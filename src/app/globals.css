@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
+  --color-surface: #ffffff;
+  --color-surface-2: #f8f8fa;
+  --color-surface-3: #f0f0f3;
+  --color-border: rgba(0, 0, 0, 0.06);
+  --color-border-hover: rgba(0, 0, 0, 0.1);
+  --color-text: #1a1a1a;
+  --color-text-2: rgba(0, 0, 0, 0.55);
+  --color-text-3: rgba(0, 0, 0, 0.3);
+  --color-accent: #5b5bf7;
+  --color-accent-hover: #4a4ae6;
+}
+
+body {
+  background: #f5f5f7;
+  font-feature-settings: "ss01", "ss02", "cv01";
+}
+
+/* Isometric card hover lift */
+.iso-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.iso-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+/* Entry animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Stagger children */
+.feed-item:nth-child(1) { animation-delay: 0ms; }
+.feed-item:nth-child(2) { animation-delay: 50ms; }
+.feed-item:nth-child(3) { animation-delay: 100ms; }
+.feed-item:nth-child(4) { animation-delay: 150ms; }
+.feed-item:nth-child(5) { animation-delay: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-card:hover {
+    transform: none;
+  }
+  .animate-in {
+    animation: none;
+  }
+}
